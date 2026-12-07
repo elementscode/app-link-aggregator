@@ -1,4 +1,4 @@
-import { test, assert, equal, session, sql } from "@elements/app";
+import { test, assert, equal, session, db } from "@elements/app";
 import { Comment, childrenOf, comments, descendantCount, postComment } from "./comments";
 import { makeComment, makePost, makeUser } from "#app/shared/testing/fixtures";
 
@@ -32,11 +32,11 @@ test("comments", () => {
     let top = makeComment(post.id, null, bob.id, bob.handle, "first");
     makeComment(post.id, top.id, ada.id, ada.handle, "reply");
 
-    let count = sql<{ commentCount: number }>(`select commentCount from posts where id = ${post.id}`).firstOrThrow();
+    let count = db.query<{ commentCount: number }>`select commentCount from posts where id = ${post.id}`.firstOrThrow();
     equal(count.commentCount, 2);
 
-    sql(`insert into commentVotes (postId, commentId, userId) values (${post.id}, ${top.id}, ${ada.id})`);
-    let voted = sql<{ score: number }>(`select score from comments where id = ${top.id}`).firstOrThrow();
+    db.query`insert into commentVotes (postId, commentId, userId) values (${post.id}, ${top.id}, ${ada.id})`;
+    let voted = db.query<{ score: number }>`select score from comments where id = ${top.id}`.firstOrThrow();
     equal(voted.score, 1);
   });
 
@@ -49,19 +49,19 @@ test("comments", () => {
     session.login({ userId: bob.id, userName: bob.handle });
     postComment(comments.view({ postId: post.id }), top.id, "a reply");
 
-    let stored = sql<{ id: string; userName: string; parentId: string }>(`
+    let stored = db.query<{ id: string; userName: string; parentId: string }>`
       select id, userName, parentId from comments where postId = ${post.id} and body = 'a reply'
-    `).first();
+    `.first();
 
     assert(!!stored, "reply not stored");
     equal(stored?.userName, bob.handle);
     equal(stored?.parentId, top.id);
 
-    let job = sql(`
+    let job = db.query`
       select 1 from elements.jobs
        where path like '%ReplyNotificationJob'
          and fields->>'commentId' = ${stored?.id ?? ""}
-    `);
+    `;
     assert(!job.empty(), "no notification job");
   });
 });

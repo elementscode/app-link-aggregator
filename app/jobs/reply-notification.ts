@@ -1,4 +1,4 @@
-import { Email, Job, sql } from "@elements/app";
+import { Email, Job, db } from "@elements/app";
 import ReplyEmail from "#app/emails/reply";
 
 export interface ReplyNotificationJobFields {
@@ -25,7 +25,7 @@ interface Reply {
  * yourself.
  */
 export function replyEmailFor(commentId: string): Email | null {
-  let reply = sql<Reply>(`
+  let reply = db.query<Reply>`
     select c.id,
            c.postId,
            p.title as postTitle,
@@ -41,7 +41,7 @@ export function replyEmailFor(commentId: string): Email | null {
       left join comments parent on parent.id = c.parentId
       join users u on u.id = coalesce(parent.userId, p.userId)
      where c.id = ${commentId}
-  `).first();
+  `.first();
 
   if (!reply || reply.toUserId === reply.fromUserId) {
     return null;

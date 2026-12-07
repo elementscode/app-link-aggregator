@@ -1,4 +1,4 @@
-import { sql, session, AuthError } from "@elements/app";
+import { session, AuthError, db } from "@elements/app";
 
 interface User {
   id: string;
@@ -41,11 +41,11 @@ export function signin(handle: string, password: string) {
     throw new AuthError("enter your username and password");
   }
 
-  let user = sql<User>(`
+  let user = db.query<User>`
     select id, handle from users
      where lower(handle) = lower(${name})
        and passwordHash = crypt(${password}, passwordHash)
-  `).first();
+  `.first();
 
   if (!user) {
     throw new AuthError("invalid username or password");
@@ -71,19 +71,19 @@ export function signup(handle: string, email: string, password: string) {
     throw new AuthError(`password must be at least ${MIN_PASSWORD} characters`);
   }
 
-  if (!sql(`select 1 from users where lower(handle) = lower(${name})`).empty()) {
+  if (!db.query`select 1 from users where lower(handle) = lower(${name})`.empty()) {
     throw new AuthError("that username is taken");
   }
 
-  if (!sql(`select 1 from users where email = ${address}`).empty()) {
+  if (!db.query`select 1 from users where email = ${address}`.empty()) {
     throw new AuthError("that email is already registered");
   }
 
-  let user = sql<User>(`
+  let user = db.query<User>`
     insert into users (handle, email, passwordHash)
          values (${name}, ${address}, crypt(${password}, genSalt('bf', 12)))
       returning id, handle
-  `).firstOrThrow();
+  `.firstOrThrow();
 
   session.login({ userId: user.id, userName: user.handle });
 }

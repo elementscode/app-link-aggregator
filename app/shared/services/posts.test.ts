@@ -1,9 +1,9 @@
-import { test, assert, equal, session, sql, AuthError, ValidationError } from "@elements/app";
+import { test, assert, equal, session, AuthError, ValidationError, db } from "@elements/app";
 import { domainOf, submitPost, validateSubmission } from "./posts";
 import { makePost, makeUser } from "#app/shared/testing/fixtures";
 
 function score(postId: string): number {
-  return sql<{ score: number }>(`select score from posts where id = ${postId}`).firstOrThrow().score;
+  return db.query<{ score: number }>`select score from posts where id = ${postId}`.firstOrThrow().score;
 }
 
 test("posts", () => {
@@ -70,9 +70,9 @@ test("posts", () => {
       session.login({ userId: ada.id, userName: ada.handle });
 
       let id = submitPost({ title: "Show: a thing", url: "https://example.com/thing", body: "" });
-      let row = sql<{ userName: string; score: number; rank: number; url: string }>(`
+      let row = db.query<{ userName: string; score: number; rank: number; url: string }>`
         select userName, score, rank, url from posts where id = ${id}
-      `).firstOrThrow();
+      `.firstOrThrow();
 
       equal(row.userName, ada.handle);
       equal(row.score, 1);
@@ -86,10 +86,10 @@ test("posts", () => {
     let bob = makeUser("bob");
     let post = makePost(ada.id, ada.handle, "hello");
 
-    sql(`insert into postVotes (postId, userId) values (${post.id}, ${bob.id})`);
+    db.query`insert into postVotes (postId, userId) values (${post.id}, ${bob.id})`;
     equal(score(post.id), 1);
 
-    sql(`delete from postVotes where postId = ${post.id} and userId = ${bob.id}`);
+    db.query`delete from postVotes where postId = ${post.id} and userId = ${bob.id}`;
     equal(score(post.id), 0);
   });
 });

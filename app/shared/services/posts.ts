@@ -6,7 +6,7 @@ import {
   redirect,
   session,
   sql,
-  tx,
+  db,
 } from "@elements/app";
 
 export interface Post {
@@ -57,13 +57,11 @@ export let posts: LiveTable<Post> = new LiveTable<Post>({
  */
 export let weekPosts: LiveTable<Post> = new LiveTable<Post>({
   table: "posts",
-  select: (partition, w) => sql<Post>(`
+  select: (partition) => sql`
     select p.*
       from posts p
      where p.createdAt > now() - interval '7 days'
-       and ${w.keyset("p")}
-     order by ${w.order("p")} ${w.page()}
-  `),
+  `,
   insert: () => {
     throw new ForbiddenError();
   },
@@ -188,17 +186,17 @@ export function submitPost(form: SubmitForm): string {
   let { title, url, body } = validateSubmission(form);
   let userId = session.getOrThrow("userId");
 
-  return tx(() => {
-    let post = sql<{ id: string }>(`
+  return db.tx(() => {
+    let post = db.query<{ id: string }>`
       insert into posts (userId, userName, title, url, body)
            values (${userId}, ${session.getOrThrow("userName")}, ${title}, ${url || null}, ${body || null})
         returning id
-    `).firstOrThrow();
+    `.firstOrThrow();
 
-    sql(`insert into postVotes (postId, userId) values (${post.id}, ${userId})`);
+    db.query`insert into postVotes (postId, userId) values (${post.id}, ${userId})`;
 
     // Rank it now, with its first vote, rather than waiting for the next job.
-    sql(`update posts set rank = postRank(score, createdAt) where id = ${post.id}`);
+    db.query`update posts set rank = postRank(score, createdAt) where id = ${post.id}`;
 
     return post.id;
   });

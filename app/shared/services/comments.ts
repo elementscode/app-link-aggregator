@@ -6,8 +6,7 @@ import {
   ValidationError,
   redirect,
   session,
-  sql,
-  tx,
+  db,
 } from "@elements/app";
 import { ReplyNotificationJob } from "#app/jobs/reply-notification";
 
@@ -50,15 +49,15 @@ export let comments: LiveTable<Comment> = new LiveTable<Comment>({
       throw new ValidationError(`comments are at most ${MAX_COMMENT} characters`);
     }
 
-    if (sql(`select 1 from posts where id = ${item.postId}`).empty()) {
+    if (db.query`select 1 from posts where id = ${item.postId}`.empty()) {
       throw new NotFoundError("post not found");
     }
 
-    if (item.parentId && sql(`select 1 from comments where id = ${item.parentId} and postId = ${item.postId}`).empty()) {
+    if (item.parentId && db.query`select 1 from comments where id = ${item.parentId} and postId = ${item.postId}`.empty()) {
       throw new NotFoundError("that comment is gone");
     }
 
-    return tx(() => {
+    return db.tx(() => {
       let row = comments.insert({
         id: item.id,
         postId: item.postId,
@@ -86,7 +85,7 @@ export let commentVotes: LiveTable<CommentVote> = new LiveTable<CommentVote>({
     session.isLoggedInOrThrow();
 
     let userId = session.getOrThrow("userId");
-    let own = !sql(`select 1 from comments where id = ${item.commentId} and userId = ${userId}`).empty();
+    let own = !db.query`select 1 from comments where id = ${item.commentId} and userId = ${userId}`.empty();
 
     if (own) {
       throw new ForbiddenError("you cannot vote for your own comment");

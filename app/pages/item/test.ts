@@ -1,10 +1,10 @@
-import { test, assert, equal, session, sql, AuthError, ForbiddenError } from "@elements/app";
+import { test, assert, equal, session, sql, AuthError, ForbiddenError, db } from "@elements/app";
 import { postVotes } from "#app/shared/services/posts";
 import { commentVotes } from "#app/shared/services/comments";
 import { makeComment, makePost, makeUser } from "#app/shared/testing/fixtures";
 
 function score(table: "posts" | "comments", id: string): number {
-  return sql<{ score: number }>(`select score from ${sql.raw(table)} where id = ${id}`).firstOrThrow().score;
+  return db.query<{ score: number }>`select score from ${sql.ident(table)} where id = ${id}`.firstOrThrow().score;
 }
 
 test("item page", () => {

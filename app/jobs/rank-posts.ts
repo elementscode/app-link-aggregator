@@ -1,4 +1,4 @@
-import { Job, sql } from "@elements/app";
+import { Job, db } from "@elements/app";
 
 export interface RankPostsJobFields {}
 
@@ -8,10 +8,10 @@ export interface RankPostsJobFields {}
  */
 export class RankPostsJob extends Job<RankPostsJobFields> {
   run() {
-    sql(`
+    db.query`
       update posts
          set rank = postRank(score, createdAt)
        where createdAt > now() - interval '14 days'
-    `);
+    `;
   }
 }

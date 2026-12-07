@@ -1,4 +1,4 @@
-import { test, equal, sql } from "@elements/app";
+import { test, equal, db } from "@elements/app";
 import { loadComments, loadProfile } from "./services";
 import { makeComment, makePost, makeUser } from "#app/shared/testing/fixtures";
 
@@ -9,8 +9,8 @@ test("user page", () => {
   let post = makePost(ada.id, ada.handle, "hello");
   let comment = makeComment(post.id, null, ada.id, ada.handle, "a comment");
 
-  sql(`insert into postVotes (postId, userId) values (${post.id}, ${ada.id}), (${post.id}, ${bob.id}), (${post.id}, ${cy.id})`);
-  sql(`insert into commentVotes (postId, commentId, userId) values (${post.id}, ${comment.id}, ${bob.id})`);
+  db.query`insert into postVotes (postId, userId) values (${post.id}, ${ada.id}), (${post.id}, ${bob.id}), (${post.id}, ${cy.id})`;
+  db.query`insert into commentVotes (postId, commentId, userId) values (${post.id}, ${comment.id}, ${bob.id})`;
 
   test("karma counts other people's votes only", () => {
     equal(loadProfile(ada.handle)?.karma, 3);

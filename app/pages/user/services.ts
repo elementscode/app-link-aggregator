@@ -1,4 +1,4 @@
-import { sql } from "@elements/app";
+import { db } from "@elements/app";
 import type { Profile, UserComment } from "./template";
 
 /**
@@ -6,7 +6,7 @@ import type { Profile, UserComment } from "./template";
  * author's own vote on their submission does not count.
  */
 export function loadProfile(handle: string): Profile | undefined {
-  return sql<Profile>(`
+  return db.query<Profile>`
     select u.id,
            u.handle,
            u.about,
@@ -21,16 +21,16 @@ export function loadProfile(handle: string): Profile | undefined {
              where c.userId = u.id and v.userId <> u.id) as karma
       from users u
      where lower(u.handle) = lower(${handle})
-  `).first();
+  `.first();
 }
 
 export function loadComments(userId: string): UserComment[] {
-  return sql<UserComment>(`
+  return db.query<UserComment>`
     select c.id, c.postId, c.body, c.score, c.createdAt, p.title as postTitle
       from comments c
       join posts p on p.id = c.postId
      where c.userId = ${userId}
      order by c.createdAt desc
      limit 50
-  `).all();
+  `.all();
 }

@@ -1,12 +1,10 @@
 ![A link aggregator with threaded comments, built by Claude Code on Elements: the front page with ranked link and text posts, vote counts, domains and comment counts.](https://elements.dev/demos/01a0f3e4-7332-73bb-a1e9-c142c229657c/poster?v=c3b3c9f2be4c)
 
-# A link aggregator with threaded comments, built by Claude Code on Elements
+# Build your own link aggregator
 
-> Upvotehall is a full-stack app built with Claude Code on Elements.
+This repo is a finished link aggregator, built by Claude Code on Elements. One command runs your own copy. Use the app as it is, or ask Claude Code for the changes you want.
 
-Links and text posts ranked by votes and age, newest and top pages, threaded comments, karma and reply emails, all live.
-
-Use this demo as inspiration, or as the starting point for your own app. Your agent creates a new app with this one as the scaffold, and you prompt it to add whatever features you want. The [demo page](https://elements.dev/demos/01a0f3e4-7332-73bb-a1e9-c142c229657c) has the prompt that built this app.
+Links and text posts ranked by votes and age, newest and top pages, threaded comments, karma and reply emails, all live. The [demo page](https://elements.dev/demos/01a0f3e4-7332-73bb-a1e9-c142c229657c) has the prompt that built this app. The source is MIT licensed.
 
 ## Run it on your machine
 

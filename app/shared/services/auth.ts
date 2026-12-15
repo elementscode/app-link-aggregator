@@ -8,7 +8,7 @@ interface User {
 export const MIN_PASSWORD = 8;
 
 /** The accounts the demo seed creates, all with the same password. */
-export const SEED_PASSWORD = "upvotehall";
+export const SEED_PASSWORD = "demo1234";
 
 export const SEED_HANDLES = [
   "kernelpanic",

@@ -1,5 +1,5 @@
 -- demo rows: eight users, thirty posts over the last four days, votes, and
--- comment threads several levels deep. Every seeded password is "upvotehall".
+-- comment threads several levels deep. Every seeded password is "demo1234".
 
 create temp table seedUsers (handle text, about text) on commit drop;
 
@@ -16,7 +16,7 @@ insert into seedUsers (handle, about) values
 insert into users (handle, email, passwordHash, about, createdAt)
      select handle,
             handle || '@example.com',
-            crypt('upvotehall', genSalt('bf', 10)),
+            crypt('demo1234', genSalt('bf', 10)),
             about,
             now() - interval '60 days'
        from seedUsers;

@@ -1,7 +1,6 @@
 {
-  "base": "http://localhost:4155",
-  "out": "/Users/cmather/elements/projects/demos/_shots/link-aggregator",
-  "debugPort": 9455,
+  "base": "http://localhost:4000",
+  "out": ".github/screens",
   "steps": [
     {
       "goto": "/signin"
@@ -15,7 +14,7 @@
     },
     {
       "type": "input[name=password]",
-      "text": "upvotehall"
+      "text": "demo1234"
     },
     {
       "click": "button[type=submit]"
@@ -57,7 +56,7 @@
       "shot": "submit"
     },
     {
-      "goto": "/item/a8d366d6-854d-415d-ab3e-d5602f53b726"
+      "goto": "/item/65a00d3e-e962-4031-8042-6b39546fc03a"
     },
     {
       "wait": 2500

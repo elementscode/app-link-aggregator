@@ -11,7 +11,7 @@ function onSignout() {
 
 <Layout (title: string, active: string = "")>
   <head>
-    <title>{title ? `${title} | upvotehall` : "upvotehall"}</title>
+    <title>{title ? `${title} | Link Aggregator` : "Link Aggregator"}</title>
     <meta name="description" content="Links and discussion for programmers.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/svg+xml" href={favicon} />
@@ -22,10 +22,10 @@ function onSignout() {
         <div class="page-shell is-marketing site-header-inner cluster">
           <a href="/" class="site-brand row">
             <svg class="site-brand-mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-              <rect width="24" height="24" rx="5" fill="currentColor"/>
-              <path d="M12 6 L18 15 H6 Z" fill="#ffffff"/>
+              <rect width="24" height="24" rx="4.5" fill="currentColor"/>
+              <path d="M9.5 6.6 L15.1 12 L9.5 17.4" stroke="#fff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             </svg>
-            upvotehall
+            Link Aggregator
           </a>
 
           <nav class="site-nav row" aria-label="Sections">
@@ -48,7 +48,7 @@ function onSignout() {
       </main>
 
       <footer class="site-footer">
-        <div class="page-shell is-marketing">upvotehall, a link board for programmers.</div>
+        <div class="page-shell is-marketing">Link Aggregator, a link board for programmers.</div>
       </footer>
     </div>
   </body>

@@ -1,89 +1,32 @@
-![A link aggregator with threaded comments, built by Claude Code on Elements: the front page with ranked link and text posts, vote counts, domains and comment counts.](https://elements.dev/demos/01a0f3e4-7332-73bb-a1e9-c142c229657c/poster?v=c3b3c9f2be4c)
+![Link Aggregator: The front page, with links ranked by votes and age. Each row shows the domain, the author, the age and the comment count.](.github/link-aggregator.png)
 
-# Build your own link aggregator
+# Link Aggregator
 
-This repo is a finished link aggregator, built by Claude Code on Elements. One command runs your own copy. Use the app as it is, or ask Claude Code for the changes you want.
+An open source link aggregator for a community of programmers, with ranked links, upvotes, nested comment threads and user profiles. Use the link aggregator as it is, or ask an AI agent such as Claude Code for each change your community needs.
 
-Links and text posts ranked by votes and age, newest and top pages, threaded comments, karma and reply emails, all live. The [demo page](https://elements.dev/demos/01a0f3e4-7332-73bb-a1e9-c142c229657c) has the prompt that built this app. The source is MIT licensed.
+**[Run the link aggregator on your machine](https://elements.dev/apps/link-aggregator)**
 
-## Run it on your machine
+The app's code is open source and MIT licensed. You pay for the Elements tooling, and a free trial gets you started. Need help? Write to hello@elements.dev.
 
-Use a terminal or VS Code. Both end with your own copy of this app running.
+## Features
 
-### Terminal
+- **Ranked front page.** The top page lists links by votes and age. A background job recomputes the order every five minutes.
+- **New and weekly lists.** The new page lists the latest posts first. The week page lists the top posts of the last seven days.
+- **Link and text posts.** A member submits a title with a link, a text, or both. A post without a link opens its own text page.
+- **Upvotes.** A signed-in member upvotes a post or a comment, and takes the vote back with a second click. Every open page shows the new count.
+- **Nested comments.** Members reply to a post and to each other's comments, several levels deep. Each comment thread collapses with one click.
+- **Profiles and email.** Each member has a profile with karma, submissions and comments. A member gets an email when someone replies to a comment or post.
 
-Paste this into a terminal. It installs Elements, creates your copy of this app and starts it.
+## Elements
 
-macOS and Linux:
+You continue building the link aggregator with your own AI agent and the Elements tooling.
 
-```bash
-curl -fsSL "https://elements.dev/install?create=upvotehall&scaffold=demo-upvotehall" | sh
-```
+Elements is a build server, full stack framework, Postgres database and deployment, engineered as one system. This link aggregator is built with these parts of Elements:
 
-Windows, in PowerShell:
+- **Live tables.** Posts, comments and votes update on every open page when a member posts, replies or votes.
+- **Sign-in and sessions.** Members sign up and sign in with a username and password, and the session decides who can vote and comment.
+- **Jobs and cron.** A cron schedule runs the ranking job every five minutes, and a background job sends each reply email.
+- **Email.** The reply email tells a member who answered and links to the thread.
+- **Migrations.** SQL files define the tables and the sample posts, votes and comments, and the build applies each file.
 
-```powershell
-irm "https://elements.dev/install.ps1?create=upvotehall&scaffold=demo-upvotehall" | iex
-```
-
-If Elements is already installed:
-
-```bash
-elements create upvotehall -scaffold=elementscode/demo-upvotehall
-cd upvotehall
-elements start
-```
-
-### VS Code
-
-**1. Install Elements.** In VS Code, choose Terminal › New Terminal from the menu, paste the command for your system and press Enter.
-
-macOS and Linux:
-
-```bash
-curl -fsSL https://elements.dev/install | sh
-```
-
-Windows:
-
-```powershell
-irm https://elements.dev/install.ps1 | iex
-```
-
-**2. Create your copy of this app.** Still in VS Code, open the command palette (Shift+Command+P on a Mac, Ctrl+Shift+P on Windows and Linux), type `new app`, select **Elements: New App** and press Enter. Paste this into the name box and press Enter:
-
-```text
-upvotehall -scaffold=elementscode/demo-upvotehall
-```
-
-Your copy of this app opens in VS Code with a terminal and Claude Code on the left.
-
-**3. Start your app.** Paste this into that VS Code terminal and press Enter:
-
-```bash
-elements start
-```
-
-Your app opens in VS Code's browser.
-
-The [getting started guide](https://elements.dev/start) shows each step with screenshots. Need help? Write to hello@elements.dev.
-
-## How it's built
-
-Upvotehall needed votes that move scores on every open page, a front page ranked by votes and age, live threaded comments, and an email when someone replies. Each of those is a part of Elements, so the agent spent its 16 minutes on the community itself.
-
-- **Live posts and scores.** Posts are a LiveTable opened by rank for the front page, by time for newest and by author for profiles, 25 at a time. Database triggers keep each post's score and comment count, and a notify trigger carries every change to the open lists.
-
-- **Votes through a view.** Votes are LiveTables opened for the signed-in reader, so a vote is an insert or delete through the view, with the voter set from the session.
-
-- **Live threads.** Comments are a LiveTable opened per post. A new comment appears in every open copy of the thread and schedules its reply email in the same transaction.
-
-- **Ranking on a schedule.** A SQL function scores each post by votes and age, and one cron line runs a job every five minutes that re-ranks the last two weeks, so the front page keeps moving.
-
-- **Reply emails and karma.** A background job emails the author of the parent comment or post. A profile's karma counts the votes other people gave that user's posts and comments.
-
-- **Data from SQL files.** Two migrations define the schema and its triggers, then seed eight users, thirty posts over the last four days, votes, and comment threads several levels deep.
-
-## Why Elements
-
-Elements is an integrated full-stack app framework and a project server. The project server checks the agent's work as it builds: it type-checks the server and browser code, analyzes the program, applies migrations and runs the tests, then reports the results to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.
+The build server checks the agent's work as the agent builds: it type checks the server and browser code, applies migrations and reports each error to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.

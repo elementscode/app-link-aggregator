@@ -28,7 +28,7 @@ function clip(text: string, max: number): string {
       <p><a href={link}>View the thread and reply</a></p>
 
       <div class="email-footer">
-        <p>You get this because you posted on upvotehall.</p>
+        <p>You get this because you posted on Link Aggregator.</p>
       </div>
     </div>
   </body>

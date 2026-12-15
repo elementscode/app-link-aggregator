@@ -1,0 +1,82 @@
+{
+  "app": "upvotehall",
+  "slug": "link-aggregator",
+  "name": "Link Aggregator",
+  "kind": "link aggregator",
+  "lede": "An open source link aggregator for a community of programmers, with ranked links, upvotes, nested comment threads and user profiles. You customize the link aggregator with your AI agent as your community's needs change.",
+  "features": [
+    {
+      "title": "Ranked front page",
+      "text": "The top page lists links by votes and age. A background job recomputes the order every five minutes."
+    },
+    {
+      "title": "New and weekly lists",
+      "text": "The new page lists the latest posts first. The week page lists the top posts of the last seven days."
+    },
+    {
+      "title": "Link and text posts",
+      "text": "A member submits a title with a link, a text, or both. A post without a link opens its own text page."
+    },
+    {
+      "title": "Upvotes",
+      "text": "A signed-in member upvotes a post or a comment, and takes the vote back with a second click. Every open page shows the new count."
+    },
+    {
+      "title": "Nested comments",
+      "text": "Members reply to a post and to each other's comments, several levels deep. Each comment thread collapses with one click."
+    },
+    {
+      "title": "Profiles and email",
+      "text": "Each member has a profile with karma, submissions and comments. A member gets an email when someone replies to a comment or post."
+    }
+  ],
+  "shots": [
+    {
+      "key": "top",
+      "label": "Top",
+      "text": "The front page, with links ranked by votes and age. Each row shows the domain, the author, the age and the comment count."
+    },
+    {
+      "key": "submit",
+      "label": "Submit",
+      "text": "The submit form filled in with a title, a link and a text, ready for the member to post."
+    },
+    {
+      "key": "thread",
+      "label": "Thread",
+      "text": "One post with its comment box and a comment thread nested several levels deep, each comment with its own upvote."
+    },
+    {
+      "key": "profile",
+      "label": "Profile",
+      "text": "A member's profile with karma, the number of submissions and comments, and a list of the member's submissions."
+    }
+  ],
+  "requests": [
+    "Add a flag button on every post and comment, and a page where moderators review flagged items.",
+    "Let members save posts to a private list that shows on their profile.",
+    "Add tags to posts, and a page for each tag that lists its top posts."
+  ],
+  "parts": [
+    {
+      "title": "Live tables",
+      "text": "Posts, comments and votes update on every open page when a member posts, replies or votes."
+    },
+    {
+      "title": "Sign-in and sessions",
+      "text": "Members sign up and sign in with a username and password, and the session decides who can vote and comment."
+    },
+    {
+      "title": "Jobs and cron",
+      "text": "A cron schedule runs the ranking job every five minutes, and a background job sends each reply email."
+    },
+    {
+      "title": "Email",
+      "text": "The reply email tells a member who answered and links to the thread."
+    },
+    {
+      "title": "Migrations",
+      "text": "SQL files define the tables and the sample posts, votes and comments, and the build applies each file."
+    }
+  ]
+}

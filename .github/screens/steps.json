@@ -1,0 +1,78 @@
+{
+  "base": "http://localhost:4155",
+  "out": "/Users/cmather/elements/projects/demos/_shots/link-aggregator",
+  "debugPort": 9455,
+  "steps": [
+    {
+      "goto": "/signin"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "type": "input[name=username]",
+      "text": "kernelpanic"
+    },
+    {
+      "type": "input[name=password]",
+      "text": "upvotehall"
+    },
+    {
+      "click": "button[type=submit]"
+    },
+    {
+      "wait": 2000
+    },
+    {
+      "goto": "/"
+    },
+    {
+      "wait": 2000
+    },
+    {
+      "shot": "top"
+    },
+    {
+      "goto": "/submit"
+    },
+    {
+      "wait": 2000
+    },
+    {
+      "type": "input[name=title]",
+      "text": "Show: A tiny job queue in 200 lines of Go"
+    },
+    {
+      "type": "input[name=url]",
+      "text": "https://github.com/kernelpanic/tinyq"
+    },
+    {
+      "type": "textarea[name=body]",
+      "text": "I wrote this to replace a cron script that kept double-running. It uses one Postgres table and SELECT FOR UPDATE SKIP LOCKED. Feedback on the retry logic welcome."
+    },
+    {
+      "wait": 500
+    },
+    {
+      "shot": "submit"
+    },
+    {
+      "goto": "/item/a8d366d6-854d-415d-ab3e-d5602f53b726"
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "shot": "thread"
+    },
+    {
+      "goto": "/user/ptrpriya"
+    },
+    {
+      "wait": 2000
+    },
+    {
+      "shot": "profile"
+    }
+  ]
+}
